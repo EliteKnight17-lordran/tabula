@@ -18,23 +18,17 @@ model Course {
 }
 
 model Assignment {
-  id          String           @id @default(cuid())
+  id          String   @id @default(cuid())
   title       String
   description String?
   dueDate     DateTime?
-  status      AssignmentStatus @default(TODO)
+  status      String   @default("TODO")
   courseId    String
-  course      Course           @relation(fields: [courseId], references: [id], onDelete: Restrict)
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([courseId])
   @@index([status])
   @@index([dueDate])
-}
-
-enum AssignmentStatus {
-  TODO
-  IN_PROGRESS
-  COMPLETED
 }

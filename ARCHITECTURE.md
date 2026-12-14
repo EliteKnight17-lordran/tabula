@@ -25,6 +25,7 @@ Tabula is a modular monolith built as one Next.js application. It uses server-si
 - **Course:** identifier, name, optional course code and description, timestamps.
 - **Assignment:** identifier, title, optional description, due date, status, course relation, timestamps.
 - One course has many assignments; each assignment belongs to one course.
+- Assignment status is stored as a string and validated by application logic. Initial allowed values: `TODO`, `IN_PROGRESS`, and `COMPLETED`.
 
 Deleting a course should be rejected while it still has assignments, unless a later approved product decision defines another behavior. This avoids silently deleting student work.
 
@@ -41,6 +42,7 @@ Deleting a course should be rejected while it still has assignments, unless a la
 | Risk | Mitigation |
 |---|---|
 | Invalid dates or malformed requests | Server-side validation and tests |
+| Invalid status strings | Validate against the allowed status set in application logic |
 | Orphaned or unexpectedly deleted assignments | Foreign keys and explicit deletion policy |
 | Timezone confusion | Store instants consistently; define date-only semantics before implementing deadlines |
 | SQLite write contention | Keep SQLite for local milestone only; reassess before multi-user deployment |
